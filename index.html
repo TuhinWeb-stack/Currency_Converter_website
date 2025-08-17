@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Currency Converter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-exchange-alt"></i> Currency Converter</h1>
+            <p>Real-time exchange rates updated daily</p>
+        </header>
+
+        <div class="converter-card">
+            <div class="converter-form">
+                <div class="input-group">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" placeholder="Enter amount" value="1" min="0" step="0.01">
+                </div>
+
+                <div class="currency-section">
+                    <div class="currency-group">
+                        <label for="fromCurrency">From</label>
+                        <div class="currency-select">
+                            <select id="fromCurrency">
+                                <option value="">Loading currencies...</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <button type="button" class="swap-btn" id="swapBtn">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+
+                    <div class="currency-group">
+                        <label for="toCurrency">To</label>
+                        <div class="currency-select">
+                            <select id="toCurrency">
+                                <option value="">Loading currencies...</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="convert-btn" id="convertBtn">
+                    <i class="fas fa-calculator"></i>
+                    Convert
+                </button>
+            </div>
+
+            <div class="result-section" id="resultSection">
+                <div class="result-display">
+                    <div class="result-amount" id="resultAmount">0.00</div>
+                    <div class="result-currency" id="resultCurrency">EUR</div>
+                </div>
+                <div class="exchange-rate" id="exchangeRate">
+                    1 USD = 0.00 EUR
+                </div>
+                <div class="last-updated" id="lastUpdated">
+                    Last updated: --
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <span>Converting...</span>
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Unable to fetch exchange rates. Please try again.</span>
+            </div>
+        </div>
+
+        <div class="popular-rates">
+            <h3>Popular Exchange Rates</h3>
+            <div class="rates-grid" id="popularRates">
+                <!-- Popular rates will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Currency Converter. Exchange rates provided by real-time API.</p>
+            <p>Rates are updated daily and may vary from actual market rates.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
